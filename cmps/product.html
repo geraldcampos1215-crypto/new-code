@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product - CMPS WATCH</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+    <link rel="icon" type="image/png" sizes="32x32" href="image/pngtree-watch-logo-design-for-time-image_528643.jpg">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f3f3;
+      color: #333;
+    }
+
+    header {
+      background-color: #4a7cfa;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .burger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+      order: 1;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: white;
+      order: 2;
+      margin-left: 10px;
+    }
+
+    nav {
+      flex: 1;
+      order: 3;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #4a7cfa;
+    }
+
+    .auth-links {
+      color: white;
+      font-size: 0.9rem;
+      order: 4;
+      width: 100%;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .auth-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    /* Responsive menu */
+    @media (max-width: 768px) {
+      .burger {
+        display: block;
+      }
+
+      nav {
+        order: 5;
+        flex: 100%;
+        width: 100%;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background-color: #4a7cfa;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .auth-links {
+        width: 100%;
+        margin-top: 10px;
+        order: 6;
+        text-align: center;
+      }
+    }
+
+    /* Products grid */
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      color: #090909;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgb(252 174 180 / 0.4);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+
+    .product-card img {
+      max-width: 150px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+    }
+
+    .product-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #090909;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+      min-height: 40px;
+    }
+
+    .product-price {
+      font-weight: bold;
+      color: #090909;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      background-color: #4a7cfa;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #090909;
+    }
+
+    /* Footer styles */
+    footer {
+      background-color: #4a7cfa;
+      color: white;
+      padding: 30px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-container .col {
+      flex: 1 1 250px;
+      min-width: 220px;
+    }
+
+    .footer-container h4 {
+      margin-bottom: 15px;
+      font-weight: bold;
+      color: white;
+      border-bottom: 2px solid white;
+      padding-bottom: 5px;
+    }
+
+    .footer-container p {
+      line-height: 1.5;
+      font-size: 14px;
+      color: #f4f3f3;
+      margin: 0;
+    }
+
+    .footer-container .icon i {
+      font-size: 20px;
+      margin-right: 15px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      color: white;
+    }
+
+    .footer-container .icon i:hover {
+      color: #090909;
+    }
+
+    @media (max-width: 768px) {
+      .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-container .col {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Modal styles */
+    #buyModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #buyModal > div {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    #buyModal span.close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      cursor: pointer;
+      font-size: 24px;
+      font-weight: bold;
+      color: #666;
+    }
+
+    #buyModal h3 {
+      color: #090909;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    #buyModal p {
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: #444;
+    }
+
+    #paymentMethod {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    #extraInput input {
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+
+    #confirmBtn {
+      background-color: #090909;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      width: 100%;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background-color 0.3s ease;
+    }
+
+    #confirmBtn:hover {
+      background-color: #090909;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="burger" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="logo">CMPS WATCH</div>
+
+    <nav>
+      <ul id="mainMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="mission.html">Mission & Vision</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>PRODUCT</h1>
+    <div class="products-grid">
+      <div class="product-card">
+        <img height="180" width="200" src="image/shopping (1).webp" alt="TONSHEN Fashion Mens Analog Quartz Watch" />
+        <div class="product-name">TONSHEN Fashion Mens Analog Quartz Watch</div>
+        <div class="product-price">₱2,500</div>
+        <a href="#" class="btn" onclick="showModal('TONSHEN Fashion Mens Analog Quartz Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img height="180" width="150" src="image/shopping.webp" alt="Montres Prestige X Invicta Men's Watch" />
+        <div class="product-name">Montres Prestige X Invicta Men's Watch</div>
+        <div class="product-price">₱3,000</div>
+        <a href="#" class="btn" onclick="showModal('Montres Prestige X Invicta Mens Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img height="180" width="150" src="image/shopping (2).webp" alt="Blue Classic Watch" />
+        <div class="product-name">Blue Classic Watch</div>
+        <div class="product-price">₱2,300</div>
+        <a href="#" class="btn" onclick="showModal('Blue Classic Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image/2020-10-08.jpg" alt="Hand quartz movement wrist watch" />
+        <div class="product-name">Hand quartz movement wrist watch</div>
+        <div class="product-price">₱1,900</div>
+        <a href="#" class="btn" onclick="showModal('Hand quartz movement wrist watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image/shopping (8).webp" alt="Exquisite Watch" />
+        <div class="product-name">Exquisite Watch</div>
+        <div class="product-desc">Perfect shades for a dramatic eye look.</div>
+        <div class="product-price">₱1,500</div>
+        <a href="#" class="btn" onclick="showModal ('Exquisite Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img height="150" width="250" src="image/shopping (11).webp" alt="Classic Series Mechanical Watch" />
+        <div class="product-name">Classic Series Mechanical Watch</div>
+        <div class="product-price">₱3,300</div>
+        <a href="#" class="btn" onclick="showModal('Classic Series Mechanical Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image/shopping (5).webp" alt="POEDAGAR Mens Watch" />
+        <div class="product-name">POEDAGAR Mens Watch</div>
+        <div class="product-price">₱2,000</div>
+        <a href="#" class="btn" onclick="showModal('POEDAGAR Mens Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image/shopping (6).webp" alt="Montre Home CARNIVAL Fashion Men Watch" />
+        <div class="product-name">Montre Home CARNIVAL Fashion Men Watch</div>
+        <div class="product-price">₱1,800</div>
+        <a href="#" class="btn" onclick="showModal('Montre Home CARNIVAL Fashion Men Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img height="180" width="150" src="image/shopping (4).webp" alt="HUNRUY Mens Luxury Quartz Watch" />
+        <div class="product-name">HUNRUY Mens Luxury Quartz Watch</div>
+        <div class="product-price">₱2,400</div>
+        <a href="#" class="btn" onclick="showModal('HUNRUY Mens Luxury Quartz Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image/shopping (12).webp" alt="Gradient Glitter Pink Watch" />
+        <div class="product-name">Gradient Glitter Pink Watch</div>
+        <div class="product-price">₱1,900</div>
+        <a href="#" class="btn" onclick="showModal('Gradient Glitter Pink Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image/shopping (13).webp" alt="Fancy Women Watch" />
+        <div class="product-name">Fancy Women Watch</div>
+        <div class="product-price">₱2,200</div>
+        <a href="#" class="btn" onclick="showModal('Fancy Women Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img height="180" width="250" src="image/shopping (17).webp" alt=" Invicta Watch" />
+        <div class="product-name"> Invicta Watch</div>
+        <div class="product-price">₱1,800</div>
+        <a href="#" class="btn" onclick="showModal(' Invicta Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img height="180" width="150" src="image/shopping (15).webp" alt=" Casio Watch" />
+        <div class="product-name"> Casio Watch</div>
+        <div class="product-price">₱3,300</div>
+        <a href="#" class="btn" onclick="showModal(' Casio Watch')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image/shopping (16).webp" alt="Casio Classic watch " />
+        <div class="product-name">Casio Classic Watch </div>
+        <div class="product-price">₱3,100</div>
+        <a href="#" class="btn" onclick="showModal('Casio Classic watch ')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image/shopping (18).webp" alt="Seiko Watch" />
+        <div class="product-name">Seiko Watch</div>
+        <div class="product-price">₱3,400</div>
+        <a href="#" class="btn" onclick="showModal('Seiko Watch')">Buy Now</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="buyModal">
+    <div>
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3>Confirm Purchase</h3>
+      <p id="productTitle"></p>
+      <p>Please choose a payment method:</p>
+      <select id="paymentMethod">
+        <option value="">-- Select Payment Method --</option>
+        <option value="cod">Cash on Delivery</option>
+        <option value="paymaya">PayMaya</option>
+        <option value="gcash">GCash</option>
+      </select>
+      <div id="extraInput"></div>
+      <button id="confirmBtn" onclick="submitOrder()">Confirm Order</button>
+    </div>
+  </div>
+
+  <footer>
+    
+      <div class="col">
+        <h4>Contact Us</h4>
+        <p>Email: gerald.campos1215@gmail.com</p>  
+        <p>Phone: 09506307177</p>
+        <p>Address: Canidha,Camachiles Mabalacat City Pampanga</p>
+      </div>
+      
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Burger menu toggle for mobile
+    function toggleMenu() {
+      const menu = document.getElementById("mainMenu");
+      menu.classList.toggle("show");
+    }
+
+    // Modal controls
+    const modal = document.getElementById("buyModal");
+    const paymentSelect = document.getElementById("paymentMethod");
+    const extraInput = document.getElementById("extraInput");
+    const productTitle = document.getElementById("productTitle");
+
+    function showModal(productName) {
+      modal.style.display = "flex";
+      productTitle.textContent = `Product: ${productName}`;
+      paymentSelect.value = "";
+      extraInput.innerHTML = "";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    paymentSelect.addEventListener("change", function () {
+      const value = this.value;
+      if (value === "cod") {
+        extraInput.innerHTML = '<input type="text" id="addressInput" placeholder="Enter your delivery address" />';
+      } else if (value === "paymaya") {
+        extraInput.innerHTML = '<p>PayMaya Number: <strong>09559907239</strong></p>';
+      } else if (value === "gcash") {
+        extraInput.innerHTML = '<p>GCash Number: <strong>09559907239</strong></p>';
+      } else {
+        extraInput.innerHTML = "";
+      }
+    });
+
+    function submitOrder() {
+      const paymentMethod = paymentSelect.value;
+      if (!paymentMethod) {
+        alert("Please select a payment method.");
+        return;
+      }
+      if (paymentMethod === "cod") {
+        const address = document.getElementById("addressInput")?.value.trim();
+        if (!address) {
+          alert("Please enter your delivery address for Cash on Delivery.");
+          return;
+        }
+      }
+      alert("Thank you! Your order has been submitted.");
+      closeModal();
+    }
+
+    // Close modal if clicking outside content area
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+  </script>
+</body>
+</html>
